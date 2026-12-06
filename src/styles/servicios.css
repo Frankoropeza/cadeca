@@ -1,0 +1,78 @@
+/* servicios.css — hoja COMPARTIDA de las páginas de servicio (regla DIS-13).
+   Estas reglas estaban copiadas dentro del <style> de ocho páginas de servicio:
+   ~670 líneas de CSS que había que tocar ocho veces para cambiar una. Aquí
+   viven una vez y el navegador las cachea entre páginas.
+
+   OJO con lo que NO está aquí: las cuatro reglas .process-step* se quedan en el
+   <style> de cada página A PROPÓSITO. global.css define esas mismas clases en
+   su variante OSCURA (texto blanco sobre fondo oscuro) y estas páginas usan la
+   CLARA; hoy funciona porque el estilo scoped de Astro gana al global. Si se
+   movieran aquí pasarían a competir con global.css por orden de carga, y el
+   resultado dependería del empaquetado. */
+.page-section { padding: var(--spacing-3xl) 0; }
+.page-section--alt { background: var(--color-surface, #f8f9fb); }
+/* Feature grid */
+.feature-grid {
+  list-style: none; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-2xl);
+}
+.feature-item {
+  display: flex; align-items: flex-start; gap: var(--spacing-sm);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  font-weight: 500;
+}
+.feature-item__icon {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(224,88,0,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+/* Process steps */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-2xl);
+}
+/* FAQ */
+.faq-list {
+  display: flex; flex-direction: column; gap: var(--spacing-sm);
+  margin-top: var(--spacing-2xl);
+  max-width: 800px; margin-left: auto; margin-right: auto;
+}
+.faq-item {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+.faq-item__btn {
+  width: 100%; text-align: left;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: none; border: none; cursor: pointer;
+  font-weight: 600; font-size: var(--font-size-sm);
+  color: var(--color-secondary);
+}
+.faq-item__btn:hover { color: var(--color-primary); }
+.faq-item__btn svg { flex-shrink: 0; }
+.faq-item__ans {
+  display: none;
+  padding: 0 var(--spacing-xl) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+.faq-item__ans p { font-size: var(--font-size-sm); color: var(--color-text-light); line-height: var(--line-height-relaxed); margin: var(--spacing-md) 0 0; }
+.faq-item.is-open .faq-item__ans { display: block; }
+.faq-item.is-open .faq-item__btn svg { transform: rotate(180deg); }
+/* Products grid: 3 cols en servicios */
+@media(min-width:768px){ .svc-products-grid{ grid-template-columns: repeat(3,1fr); } }
