@@ -73,7 +73,7 @@ const stripHtml = (s: string) => s.replace(/<[^>]+>/g, "");
 
             <div class="sku-detail__actions">
               <a href={contactoHref(`Hola, quiero cotizar ${f.codigo} ${f.nombre}`)} class="btn btn--primary" {...contactoAttrs}>Cotizar {f.codigo}</a>
-              <a href={c.href} class="btn btn--outline">Ver categoría</a>
+              <a href={c.href} class="btn btn--outline">{c.nombre}</a>
             </div>
           </div>
         </div>

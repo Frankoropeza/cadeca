@@ -89,7 +89,7 @@ const gruposConData = grupos.map((g, i) => {
             imgAlt={`Grupo ${g.nombre} — Directorio de empaques CADECA`}
             href={`/directorio/${g.id}/`}
             tags={g.tags}
-            btnText="Ver categorías"
+            btnText={g.nombre}
           />
         ))}
       </div>

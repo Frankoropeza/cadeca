@@ -81,7 +81,7 @@ const catsConData = cats.map((cat, i) => {
             twoCol
           >
             <p>{grupoData.desc}</p>
-            <p>Selecciona una categoría para ver el listado de empresas. <a href="/directorio/" style="color:var(--color-primary);font-weight:700;">Ver todos los grupos</a></p>
+            <p>Selecciona una categoría para ver el listado de empresas. <a href="/directorio/" style="color:var(--color-primary);font-weight:700;">Directorio de empresas</a></p>
           </SectionHeader>
 
           <div class="products__grid dir-cats-grid">
@@ -93,7 +93,7 @@ const catsConData = cats.map((cat, i) => {
                 imgAlt={`Categoría ${cat.titulo} — Directorio CADECA`}
                 href={`/directorio/${grupoId}/${cat.id}/`}
                 tags={cat.tags}
-                btnText="Ver empresas"
+                btnText={cat.titulo}
               />
             ))}
           </div>
@@ -128,7 +128,7 @@ const catsConData = cats.map((cat, i) => {
           </div>
 
           <a href="/directorio/" class="dir-sidebar-all">
-            Ver directorio completo
+            Directorio de empresas
           </a>
 
         </aside>
