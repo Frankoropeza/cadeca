@@ -7,3 +7,12 @@ node_modules/
 
 # Análisis local de Graphify
 graphify-out/
+.DS_Store
+.playwright-mcp/
+.wrangler/
+Claude outputs/
+_to_delete/
+.tmp-*/
+*.log
+*.bak
+.cowork/
